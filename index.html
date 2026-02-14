@@ -2,25 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Valentine Emoji Game ❤️</title>
+<title>Forever With You ❤️</title>
 
 <style>
 body {
   font-family: Arial, sans-serif;
-  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  background: radial-gradient(circle, #b30000, #4d0000);
   text-align: center;
   padding: 40px;
   color: white;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 .container {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.5);
   padding: 30px;
-  border-radius: 15px;
+  border-radius: 20px;
   max-width: 600px;
   margin: auto;
-  box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+  box-shadow: 0px 0px 40px rgba(255,0,0,0.7);
+}
+
+h1 {
+  text-shadow: 0px 0px 20px #ff4d4d;
 }
 
 input {
@@ -36,28 +40,43 @@ button {
   padding: 12px 25px;
   border: none;
   border-radius: 25px;
-  background: white;
-  color: #ff4e8a;
+  background: #ff1a1a;
+  color: white;
   font-weight: bold;
   cursor: pointer;
   margin: 10px;
   transition: 0.3s;
+  box-shadow: 0px 0px 15px #ff3333;
 }
 
 button:hover {
-  background: #ffe6f0;
+  background: #cc0000;
+  box-shadow: 0px 0px 25px #ff6666;
 }
 
 #result {
   margin-top: 25px;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: bold;
+}
+
+.glowText {
+  font-size: 26px;
+  color: #ffcccc;
+  text-shadow: 0px 0px 20px #ff0000, 0px 0px 40px #ff4d4d;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
 }
 
 .heart {
   position: fixed;
   top: -10px;
-  font-size: 20px;
+  font-size: 22px;
   animation: fall linear infinite;
 }
 
@@ -71,8 +90,8 @@ button:hover {
 <body>
 
 <div class="container">
-<h1>💖 Valentine’s Emoji Decode Game 💖</h1>
-<p>Hello Mr. Husband 😌❤️ Unlock the surprise!</p>
+<h1>❤️ Konjo game vilayadlama ❤️</h1>
+<p>To My Husband 😌❤️ Unlock the surprise!</p>
 
 <h3>1️⃣ 🏫➡️👩‍💻 + 👷‍♂️ = ?</h3>
 <input type="text" id="q1" placeholder="Hint: Where we met">
@@ -88,7 +107,6 @@ button:hover {
 <div id="result"></div>
 </div>
 
-<!-- Background Music -->
 <audio id="bgMusic" loop>
   <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
 </audio>
@@ -111,18 +129,23 @@ function checkAnswers() {
 
     result.innerHTML = `
     🎉 Correct! 🎉 <br><br>
-    Will you be my Valentine forever? ❤️<br><br>
+    Will you continue choosing me forever? ❤️<br><br>
     <button onclick="yesAnswer()">YES 😍</button>
     <button id="noBtn" onmouseover="moveNo()">NO 😏</button>
     `;
   } else {
-    result.innerHTML = "❌ Oops! Try again my love 😌";
+    result.innerHTML = "❌ Try again Thadiyaa😌";
   }
 }
 
 function yesAnswer() {
-  document.getElementById("result").innerHTML =
-    "🥰 I knew it! <br><br> git commit -m \"You are my forever ❤️\" <br><br> Happy Valentine’s Day my love 😘";
+  document.getElementById("result").innerHTML = `
+  <div class="glowText">My Husband. My Home. My Forever. ❤️</div><br><br>
+  March 15, 2019 — The day our love began 💘<br>
+  Today — The day I still choose you 💍<br><br>
+  "Still choosing you. Every single day ❤️"<br><br>
+  Happy Valentine’s Day, my life partner 😘
+  `;
 }
 
 function moveNo() {
@@ -133,7 +156,7 @@ function moveNo() {
 }
 
 function startHearts() {
-  for (let i = 0; i < 35; i++) {
+  for (let i = 0; i < 50; i++) {
     let heart = document.createElement("div");
     heart.className = "heart";
     heart.innerHTML = "❤️";
