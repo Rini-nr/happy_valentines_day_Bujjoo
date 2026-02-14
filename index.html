@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Emoji Game ❤️</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  text-align: center;
+  padding: 40px;
+  color: white;
+  overflow-x: hidden;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 600px;
+  margin: auto;
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+}
+
+input {
+  padding: 10px;
+  width: 80%;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: none;
+  text-align: center;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff4e8a;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ffe6f0;
+}
+
+#result {
+  margin-top: 25px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>💖 Valentine’s Emoji Decode Game 💖</h1>
+<p>Hello Mr. Husband 😌❤️ Unlock the surprise!</p>
+
+<h3>1️⃣ 🏫➡️👩‍💻 + 👷‍♂️ = ?</h3>
+<input type="text" id="q1" placeholder="Hint: Where we met">
+
+<h3>2️⃣ 📱💬 + 🌃📞 = ?</h3>
+<input type="text" id="q2" placeholder="Hint: What grew between us">
+
+<h3>3️⃣ 🚌📍Nagercoil + 🏙️Mumbai = ?</h3>
+<input type="text" id="q3" placeholder="Hint: What we survived">
+
+<button onclick="checkAnswers()">Unlock Surprise 💌</button>
+
+<div id="result"></div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkAnswers() {
+  let q1 = document.getElementById("q1").value.toLowerCase();
+  let q2 = document.getElementById("q2").value.toLowerCase();
+  let q3 = document.getElementById("q3").value.toLowerCase();
+  let result = document.getElementById("result");
+  let music = document.getElementById("bgMusic");
+
+  if (
+    q1.includes("college") &&
+    q2.includes("love") &&
+    q3.includes("distance")
+  ) {
+    music.play();
+    startHearts();
+
+    result.innerHTML = `
+    🎉 Correct! 🎉 <br><br>
+    Will you be my Valentine forever? ❤️<br><br>
+    <button onclick="yesAnswer()">YES 😍</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 😏</button>
+    `;
+  } else {
+    result.innerHTML = "❌ Oops! Try again my love 😌";
+  }
+}
+
+function yesAnswer() {
+  document.getElementById("result").innerHTML =
+    "🥰 I knew it! <br><br> git commit -m \"You are my forever ❤️\" <br><br> Happy Valentine’s Day my love 😘";
+}
+
+function moveNo() {
+  let noBtn = document.getElementById("noBtn");
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 80 + "%";
+}
+
+function startHearts() {
+  for (let i = 0; i < 35; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+  }
+}
+</script>
+
+</body>
+</html>
